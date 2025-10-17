@@ -1,0 +1,33 @@
+{
+  "name": "graph-visualization-app",
+  "version": "1.0.0",
+  "main": "electron-main.js",
+  "scripts": {
+    "serve": "vue-cli-service serve",
+    "build:vue": "vue-cli-service build",
+    "start": "electron .",
+    "build:electron": "npm run build:vue && electron .",
+    "dist": "npm run build:vue && electron-builder"
+  },
+  "dependencies": {
+    "d3": "^7.9.0",
+    "vue": "^2.6.14"
+  },
+  "devDependencies": {
+    "@vue/cli-service": "^4.5.13",
+    "electron": "^23.3.13",
+    "electron-builder": "^23.6.0"
+  },
+  "build": {
+    "appId": "com.example.yourapp",
+    "win": {
+      "target": "nsis",
+      "icon": "build/icon.ico"
+    },
+    "files": [
+      "dist/**/*",
+      "electron-main.js"
+    ],
+    "asar": true
+  }
+}
